@@ -9,12 +9,12 @@ This Rust crate gives [ollama-rs](https://github.com/pepperoni21/ollama-rs) four
 | `datacircle_list_apis` | Every GTM API on Datacircle, with the API's slug, number of plans, number of providers and best plan | `GET /apis` |
 | `datacircle_best_plans` | One API's plans, sorted by score out of 100, best first. Each plan comes with a rank and a price per 1,000 calls | `GET /apis/{slug}/best` |
 | `datacircle_search_plans` | Plans that match a provider or plan name, on all APIs or on one API. Sort by score, provider or price | `GET /plans` |
-| `datacircle_provider` | The APIs a provider sells, and the provider's rank on each API | `GET /providers/{slug}` |
+| `datacircle_provider` | The APIs a provider sells, the provider's rank on each API and its best plan there | `GET /providers/{slug}?plans=best` |
 
 ## Install
 
 ```sh
-cargo add ollama-rs-datacircle --git https://github.com/waynehamadi/ollama-rs-datacircle --tag v0.1.0
+cargo add ollama-rs-datacircle --git https://github.com/waynehamadi/ollama-rs-datacircle --tag v0.1.1
 ```
 
 It works with ollama-rs 0.3.3 to 0.3.6 and Rust 1.88 or later. The crate uses your app's own ollama-rs and turns on none of its features.
@@ -114,7 +114,7 @@ let datacircle = Datacircle::builder()
 
 ## Network
 
-Each tool call makes one HTTPS GET request to https://api.datacircle.dev/v1, or a few when `datacircle_search_plans` tries a name again another way, and nothing else. The request holds only the tool's own arguments: no key, no config, nothing from your chats. The API takes up to 60 calls a minute from one IP address. The tool waits once, for a minute at most, when the API asks the tool to wait. The crate stores nothing.
+Each tool call makes one HTTPS GET request to https://api.datacircle.dev/v1, or a few when a tool tries a name again another way, and nothing else. The request holds only the tool's own arguments: no key, no config, nothing from your chats. The API takes up to 60 calls a minute from one IP address. The tool waits once, for a minute at most, when the API asks the tool to wait. The crate stores nothing.
 
 ## Links
 

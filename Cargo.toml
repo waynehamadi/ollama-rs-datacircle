@@ -1,6 +1,6 @@
 [package]
 name = "ollama-rs-datacircle"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Datacircle's open API as ollama-rs tools: find the best GTM APIs, their plans, prices and providers. No key."
@@ -25,8 +25,9 @@ ollama-rs = { version = ">=0.3.3, <0.4", default-features = false }
 # ollama-rs's own: a tool's arguments are a schemars 1 JsonSchema from 0.3.2 on.
 schemars = "1"
 futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
-# ollama-rs's own reqwest, so that an app's reqwest::Client is one http_client takes.
-reqwest = { version = "0.12.20", default-features = false, features = ["charset", "http2"] }
+# ollama-rs's own reqwest, so that an app's reqwest::Client is one http_client takes. gzip: every reqwest client of the
+# app asks for packed answers and unpacks them, as some pass 10 MB whole.
+reqwest = { version = "0.12.20", default-features = false, features = ["charset", "gzip", "http2"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
@@ -37,3 +38,4 @@ unicode-normalization = "0.1"
 ollama-rs = { version = ">=0.3.3, <0.4", default-features = false, features = ["stream", "rustls"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time"] }
 tokio-stream = "0.1"
+flate2 = "1"
